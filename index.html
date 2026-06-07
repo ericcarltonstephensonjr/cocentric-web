@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cocentric — The Intelligence Layer for the Network Economy</title>
+<meta name="description" content="Cocentric transforms fragmented networks into structured infrastructure that turns objectives into outcomes. Built on a live global ecosystem of 35,000+ channels and 1.3B+ audience." />
+<meta property="og:title" content="Cocentric — The Intelligence Layer for the Network Economy" />
+<meta property="og:description" content="Turn networks into outcomes. The intelligence infrastructure for the network economy." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0B0F19" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230B0F19'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%234C6FFF' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%2334E0E0'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --obsidian:#0B0F19;
+    --slate:#141A2A;
+    --graphite:#232B3D;
+    --ice:#F5F7FA;
+    --mist:#9AA7BD;
+    --signal:#4C6FFF;
+    --cyan:#34E0E0;
+    --maxw:1200px;
+    --pad:clamp(20px,5vw,40px);
+    --sect:clamp(72px,11vw,128px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--obsidian);
+    color:var(--mist);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(52,224,224,.25);color:var(--ice)}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;color:var(--ice);font-weight:600;line-height:1.08;letter-spacing:-.02em}
+  .container{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+  .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:inline-block;margin-bottom:18px}
+  .lead{font-size:clamp(18px,2.2vw,21px);color:var(--mist);max-width:62ch}
+  section{position:relative}
+  .pad{padding-top:var(--sect);padding-bottom:var(--sect)}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:'Inter';font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:.25s ease;white-space:nowrap}
+  .btn-primary{background:var(--signal);color:#fff;box-shadow:0 0 0 0 rgba(76,111,255,.5)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(76,111,255,.7)}
+  .btn-ghost{background:transparent;color:var(--ice);border-color:var(--graphite)}
+  .btn-ghost:hover{border-color:var(--signal);color:#fff;background:rgba(76,111,255,.08)}
+
+  /* ---------- nav ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s ease}
+  header.scrolled{background:rgba(11,15,25,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--graphite)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;font-size:20px;color:var(--ice);letter-spacing:-.02em}
+  .logo .mark{width:22px;height:22px;flex:none}
+  .nav-links{display:flex;align-items:center;gap:32px}
+  .nav-links a{font-size:14.5px;color:var(--mist);transition:.2s}
+  .nav-links a:hover{color:var(--ice)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .menu-btn{display:none;background:none;border:0;color:var(--ice);cursor:pointer;padding:6px}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden}
+  #net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero-fade{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 120% at 50% 30%,transparent 50%,rgba(11,15,25,.7) 100%),
+    linear-gradient(180deg,rgba(11,15,25,.4) 0%,transparent 30%,rgba(11,15,25,.85) 100%)}
+  .hero .container{position:relative;z-index:2;width:100%}
+  .hero h1{font-size:clamp(40px,7.2vw,78px);font-weight:700;max-width:15ch;margin-bottom:24px}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--ice) 30%,var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero .lead{margin-bottom:36px;max-width:54ch}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+  .trust{display:flex;gap:38px;flex-wrap:wrap;align-items:flex-end;border-top:1px solid var(--graphite);padding-top:26px;max-width:640px}
+  .trust .t-num{font-family:'Space Grotesk';font-size:clamp(26px,4vw,34px);font-weight:600;color:var(--ice);line-height:1}
+  .trust .t-lab{font-size:13px;color:var(--mist);margin-top:7px;letter-spacing:.02em}
+  .trust .t-cap{flex-basis:100%;font-size:12.5px;color:var(--mist);letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px;opacity:.8}
+
+  /* ---------- generic section heads ---------- */
+  .h2{font-size:clamp(28px,4.4vw,44px);max-width:18ch}
+  .h2.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-intro{max-width:720px}
+  .sec-intro.center{margin:0 auto;text-align:center}
+  .sec-intro .lead{margin-top:20px}
+  .sec-intro.center .lead{margin-left:auto;margin-right:auto}
+
+  /* ---------- problem ---------- */
+  .pull{font-family:'Space Grotesk';font-weight:600;color:var(--ice);font-size:clamp(20px,2.8vw,27px);line-height:1.35;letter-spacing:-.01em;max-width:24ch}
+  .pull .hl{color:var(--cyan)}
+  .grid-2{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+  .q-list{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+  .q-list .q{display:flex;gap:14px;align-items:flex-start;font-size:17px;color:var(--mist)}
+  .q-list .q b{color:var(--ice);font-weight:500}
+  .q-list .dot{color:var(--cyan);margin-top:2px;flex:none}
+
+  /* ---------- shift band ---------- */
+  .shift{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--graphite);border-radius:16px;overflow:hidden;background:var(--slate)}
+  .shift .cell{padding:clamp(26px,3.5vw,44px);border-right:1px solid var(--graphite)}
+  .shift .cell:last-child{border-right:0}
+  .shift .cell.hl{background:linear-gradient(160deg,rgba(52,224,224,.10),rgba(76,111,255,.05))}
+  .shift .era{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);margin-bottom:12px}
+  .shift .verb{font-family:'Space Grotesk';font-size:clamp(22px,2.6vw,30px);font-weight:600;color:var(--ice)}
+  .shift .cell.hl .verb{color:var(--cyan)}
+  .shift-cap{text-align:center;margin-top:24px;font-size:15px;color:var(--mist)}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{position:relative;background:var(--slate);border:1px solid var(--graphite);border-radius:16px;padding:28px 24px;transition:.3s ease;overflow:hidden}
+  .card:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--signal),var(--cyan));opacity:0;transition:.3s}
+  .card:hover{transform:translateY(-6px);border-color:rgba(76,111,255,.5)}
+  .card:hover:before{opacity:1}
+  .card .num{font-family:'Space Grotesk';font-size:14px;color:var(--cyan);font-weight:600;letter-spacing:.1em}
+  .card h3{font-size:20px;margin:14px 0 10px}
+  .card p{font-size:15px;line-height:1.6}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+  .step{position:relative;padding-top:24px;border-top:1px solid var(--graphite)}
+  .step .sn{font-family:'Space Grotesk';font-size:42px;font-weight:600;color:var(--graphite);line-height:1}
+  .step h3{font-size:21px;margin:16px 0 10px}
+  .step p{font-size:15.5px}
+
+  /* ---------- foundation metrics ---------- */
+  .found{background:linear-gradient(160deg,#0d1322,#0b0f19);border:1px solid var(--graphite);border-radius:20px;padding:clamp(36px,5vw,64px)}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:8px 0 30px}
+  .metric .mnum{font-family:'Space Grotesk';font-size:clamp(40px,6vw,64px);font-weight:600;color:var(--ice);line-height:1;letter-spacing:-.02em}
+  .metric .mnum .suf{color:var(--cyan)}
+  .metric .mbar{width:46px;height:3px;background:linear-gradient(90deg,var(--signal),var(--cyan));margin:16px 0 12px;border-radius:3px}
+  .metric .mlab{font-size:15px;color:var(--mist)}
+  .rel{font-size:15.5px;color:var(--mist);border-top:1px solid var(--graphite);padding-top:24px}
+  .rel b{color:var(--ice);font-weight:500}
+
+  /* ---------- comparison ---------- */
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--graphite);border-radius:16px;overflow:hidden}
+  .cmp .col{padding:8px 0}
+  .cmp .col.us{background:linear-gradient(160deg,rgba(76,111,255,.08),transparent);border-left:2px solid var(--signal)}
+  .cmp .ch{font-family:'Space Grotesk';font-weight:600;font-size:15px;letter-spacing:.04em;padding:22px 28px;text-transform:uppercase}
+  .cmp .col.them .ch{color:var(--mist)}
+  .cmp .col.us .ch{color:var(--ice)}
+  .cmp .row{padding:15px 28px;font-size:16px;border-top:1px solid var(--graphite)}
+  .cmp .col.them .row{color:var(--mist)}
+  .cmp .col.us .row{color:var(--ice)}
+
+  /* ---------- compounding loop ---------- */
+  .loop-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,64px);align-items:center}
+  .loop{display:flex;flex-wrap:wrap;gap:10px}
+  .loop .node{background:var(--slate);border:1px solid var(--graphite);border-radius:999px;padding:11px 18px;font-size:14.5px;color:var(--ice);display:flex;align-items:center;gap:10px}
+  .loop .node .arr{color:var(--cyan)}
+
+  /* ---------- roadmap ---------- */
+  .road{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:14px}
+  .road:before{content:"";position:absolute;top:9px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,var(--signal),var(--cyan))}
+  .phase{position:relative}
+  .phase .pnode{width:18px;height:18px;border-radius:50%;background:var(--obsidian);border:2px solid var(--signal);position:relative;z-index:1;margin-bottom:22px}
+  .phase:first-child .pnode{border-color:var(--cyan);box-shadow:0 0 0 5px rgba(52,224,224,.15)}
+  .phase .ptag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:7px}
+  .phase h3{font-size:18px;margin-bottom:9px}
+  .phase p{font-size:14.5px}
+
+  /* ---------- solutions grid ---------- */
+  .sol{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .sol .s{background:var(--slate);border:1px solid var(--graphite);border-radius:14px;padding:24px 20px;transition:.3s;display:flex;flex-direction:column;gap:14px}
+  .sol .s:hover{transform:translateY(-5px);border-color:rgba(52,224,224,.45)}
+  .sol .s svg{width:26px;height:26px;color:var(--cyan)}
+  .sol .s span{font-family:'Space Grotesk';font-weight:500;color:var(--ice);font-size:16px}
+
+  /* ---------- manifesto ---------- */
+  .manifesto{text-align:center;position:relative;overflow:hidden}
+  .manifesto .container{position:relative;z-index:2}
+  .manifesto h2{font-size:clamp(26px,4.6vw,48px);line-height:1.25;max-width:20ch;margin:0 auto}
+  .manifesto h2 .line{display:block}
+  .manifesto h2 .accent{background:linear-gradient(100deg,var(--signal),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .manifesto p{margin-top:26px;font-size:18px;color:var(--mist)}
+  .mglow{position:absolute;inset:0;z-index:0;background:radial-gradient(50% 60% at 50% 50%,rgba(76,111,255,.12),transparent 70%)}
+
+  /* ---------- final CTA ---------- */
+  .cta-card{background:linear-gradient(160deg,#121a2e,#0b0f19);border:1px solid var(--graphite);border-radius:22px;padding:clamp(40px,6vw,72px);text-align:center}
+  .cta-card h2{font-size:clamp(26px,4vw,40px);max-width:20ch;margin:0 auto 16px}
+  .cta-card p{max-width:48ch;margin:0 auto 30px}
+  .form{display:flex;gap:12px;max-width:480px;margin:0 auto;flex-wrap:wrap}
+  .form input{flex:1;min-width:220px;background:var(--obsidian);border:1px solid var(--graphite);border-radius:10px;padding:14px 16px;color:var(--ice);font-family:'Inter';font-size:15px}
+  .form input:focus{outline:none;border-color:var(--signal)}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--graphite);padding:64px 0 40px}
+  .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .fcol h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-bottom:16px;font-family:'Inter';font-weight:600}
+  .fcol a{display:block;font-size:14.5px;color:var(--mist);margin-bottom:10px;transition:.2s}
+  .fcol a:hover{color:var(--ice)}
+  .fbrand p{font-size:14.5px;margin-top:16px;max-width:30ch}
+  .fbrand .small{font-size:13px;color:var(--mist);opacity:.7;margin-top:10px}
+  .fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--graphite);padding-top:24px;font-size:13px;color:var(--mist)}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .stagger>*{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+  .stagger.in>*{opacity:1;transform:none}
+  .stagger.in>*:nth-child(2){transition-delay:.08s}
+  .stagger.in>*:nth-child(3){transition-delay:.16s}
+  .stagger.in>*:nth-child(4){transition-delay:.24s}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .menu-btn{display:block}
+    .grid-2,.loop-wrap{grid-template-columns:1fr;gap:36px}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+    .metrics{grid-template-columns:1fr;gap:22px}
+    .cmp{grid-template-columns:1fr}
+    .cmp .col.them{border-bottom:1px solid var(--graphite)}
+    .road{grid-template-columns:repeat(2,1fr);gap:32px}
+    .road:before{display:none}
+    .sol{grid-template-columns:repeat(2,1fr)}
+    .fgrid{grid-template-columns:1fr 1fr}
+    .shift{grid-template-columns:1fr}
+    .shift .cell{border-right:0;border-bottom:1px solid var(--graphite)}
+    .shift .cell:last-child{border-bottom:0}
+  }
+  @media(max-width:560px){
+    .cards,.sol,.fgrid,.road{grid-template-columns:1fr}
+    .trust{gap:24px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal,.stagger>*{opacity:1!important;transform:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header id="hdr">
+  <div class="container nav">
+    <a href="#top" class="logo" aria-label="Cocentric home">
+      <svg class="mark" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#232B3D" stroke-width="1.5"/><circle cx="16" cy="16" r="6.5" stroke="#4C6FFF" stroke-width="1.6"/><circle cx="16" cy="16" r="2.6" fill="#34E0E0"/></svg>
+      Cocentric
+    </a>
+    <nav class="nav-links">
+      <a href="#platform">Platform</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#approach">Approach</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#access" class="btn btn-primary">Request Access</a>
+      <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display='flex';this.style.display='none'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <canvas id="net"></canvas>
+  <div class="hero-fade"></div>
+  <div class="container">
+    <span class="eyebrow reveal">Intelligence infrastructure for the network economy</span>
+    <h1 class="reveal">Turn networks into <span class="grad">outcomes.</span></h1>
+    <p class="lead reveal">Cocentric is the intelligence layer for the network economy — transforming fragmented relationships, distribution, and access into structured infrastructure built to move objectives to execution.</p>
+    <div class="hero-cta reveal">
+      <a href="#access" class="btn btn-primary">Request Access</a>
+      <a href="#platform" class="btn btn-ghost">See how it works →</a>
+    </div>
+    <div class="trust reveal">
+      <div class="t-cap">Built on a live global ecosystem</div>
+      <div><div class="t-num">35,000+</div><div class="t-lab">distribution channels</div></div>
+      <div><div class="t-num">1.3B+</div><div class="t-lab">combined audience</div></div>
+      <div><div class="t-num">200+</div><div class="t-lab">countries &amp; territories</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="pad">
+  <div class="container grid-2">
+    <div class="reveal">
+      <span class="eyebrow">The problem</span>
+      <h2 class="h2">The world doesn't lack information. It lacks execution.</h2>
+      <p class="lead" style="margin-top:20px">Organizations have never known more — their markets, their customers, their competitors. Yet the questions that decide outcomes stay unanswered.</p>
+    </div>
+    <div class="reveal">
+      <div class="q-list">
+        <div class="q"><span class="dot">◆</span><span>How do we reach the <b>right people</b>?</span></div>
+        <div class="q"><span class="dot">◆</span><span>How do we find the <b>right partners</b>?</span></div>
+        <div class="q"><span class="dot">◆</span><span>How do we <b>raise capital</b>?</span></div>
+        <div class="q"><span class="dot">◆</span><span>How do we recruit <b>exceptional talent</b>?</span></div>
+        <div class="q"><span class="dot">◆</span><span>How do we <b>enter new markets</b>?</span></div>
+      </div>
+      <p class="pull" style="margin-top:30px">These aren't information problems. They're <span class="hl">network problems</span> — and they require a different kind of infrastructure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHIFT ============ -->
+<section class="pad" style="padding-top:0">
+  <div class="container">
+    <div class="sec-intro center reveal" style="margin-bottom:40px">
+      <span class="eyebrow">The shift</span>
+      <h2 class="h2 center">From organizing information to organizing action.</h2>
+    </div>
+    <div class="shift reveal">
+      <div class="cell"><div class="era">The internet</div><div class="verb">organized information.</div></div>
+      <div class="cell"><div class="era">Artificial intelligence</div><div class="verb">organized knowledge.</div></div>
+      <div class="cell hl"><div class="era">Cocentric</div><div class="verb">organizes execution.</div></div>
+    </div>
+    <p class="shift-cap reveal">Every era of technology turned complexity into infrastructure. Networks are next.</p>
+  </div>
+</section>
+
+<!-- ============ PLATFORM ============ -->
+<section class="pad" id="platform" style="padding-top:0">
+  <div class="container">
+    <div class="sec-intro reveal" style="margin-bottom:44px">
+      <span class="eyebrow">The platform</span>
+      <h2 class="h2">An intelligence layer for the network economy.</h2>
+      <p class="lead">You begin with an objective — fundraising, partnerships, market expansion, talent, distribution. Cocentric understands the objective, maps the relevant networks, evaluates the available pathways, and coordinates execution.</p>
+    </div>
+    <div class="cards stagger reveal">
+      <div class="card"><div class="num">01</div><h3>Map the network</h3><p>Make relationships, distribution, and opportunity searchable across a global ecosystem.</p></div>
+      <div class="card"><div class="num">02</div><h3>Find the pathway</h3><p>Identify the shortest route between an objective and the people and resources that can deliver it.</p></div>
+      <div class="card"><div class="num">03</div><h3>Coordinate execution</h3><p>Move from recommendation to action — distribution, introductions, partnerships, outcomes.</p></div>
+      <div class="card"><div class="num">04</div><h3>Compound intelligence</h3><p>Every campaign, introduction, and outcome makes the system more accurate.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="pad" style="padding-top:0">
+  <div class="container">
+    <div class="sec-intro reveal" style="margin-bottom:44px">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h2">Objectives in. Outcomes out.</h2>
+    </div>
+    <div class="steps stagger reveal">
+      <div class="step"><div class="sn">01</div><h3>Define the objective</h3><p>Tell the platform what you're trying to achieve.</p></div>
+      <div class="step"><div class="sn">02</div><h3>Map the pathways</h3><p>Cocentric analyzes networks, relationships, distribution, and historical outcomes to find how to get there.</p></div>
+      <div class="step"><div class="sn">03</div><h3>Coordinate execution</h3><p>Activate the right channels, relationships, and resources — and learn from every result.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDATION ============ -->
+<section class="pad" id="approach" style="padding-top:0">
+  <div class="container">
+    <div class="found reveal">
+      <div class="sec-intro" style="margin-bottom:30px">
+        <span class="eyebrow">The foundation</span>
+        <h2 class="h2">We didn't start with software. We started with infrastructure.</h2>
+        <p class="lead">Most AI companies begin with a model and search for a network. We began with the network. Through ClipSquare, Cocentric is built on a live global distribution ecosystem — and the relationships, data, and demand that come with it.</p>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="mnum" data-count="35000" data-suffix="+">0</div><div class="mbar"></div><div class="mlab">distribution channels</div></div>
+        <div class="metric"><div class="mnum" data-count="1.3" data-suffix="B+">0</div><div class="mbar"></div><div class="mlab">combined audience</div></div>
+        <div class="metric"><div class="mnum" data-count="200" data-suffix="+">0</div><div class="mbar"></div><div class="mlab">countries &amp; territories</div></div>
+      </div>
+      <p class="rel">Plus deep relationships across <b>venture capital, family offices, founders, operators, media organizations,</b> and <b>government stakeholders.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFFERENCE ============ -->
+<section class="pad" style="padding-top:0">
+  <div class="container">
+    <div class="sec-intro reveal" style="margin-bottom:40px">
+      <span class="eyebrow">The difference</span>
+      <h2 class="h2">We don't sell hours. We create outcomes.</h2>
+    </div>
+    <div class="cmp reveal">
+      <div class="col them">
+        <div class="ch">Traditional firms</div>
+        <div class="row">Scale through people</div>
+        <div class="row">Accumulate headcount</div>
+        <div class="row">Deliver recommendations</div>
+        <div class="row">Monetize time</div>
+      </div>
+      <div class="col us">
+        <div class="ch">Cocentric</div>
+        <div class="row">Scale through intelligence</div>
+        <div class="row">Accumulate data</div>
+        <div class="row">Deliver execution pathways</div>
+        <div class="row">Monetize outcomes</div>
+      </div>
+    </div>
+    <p class="pull reveal" style="margin:32px auto 0;text-align:center;max-width:30ch">The network is the moat. <span class="hl">Intelligence is the scaling mechanism.</span></p>
+  </div>
+</section>
+
+<!-- ============ COMPOUNDING ============ -->
+<section class="pad" style="padding-top:0">
+  <div class="container loop-wrap">
+    <div class="reveal">
+      <span class="eyebrow">Why it compounds</span>
+      <h2 class="h2">A system that gets stronger with every use.</h2>
+      <p class="lead" style="margin-top:18px">Every campaign generates performance data. Every introduction generates relationship intelligence. Every outcome improves the next decision. This isn't a linear business — it's a compounding system.</p>
+    </div>
+    <div class="loop reveal">
+      <div class="node">More execution <span class="arr">→</span></div>
+      <div class="node">More data <span class="arr">→</span></div>
+      <div class="node">Better intelligence <span class="arr">→</span></div>
+      <div class="node">Stronger outcomes <span class="arr">→</span></div>
+      <div class="node">More activity <span class="arr">→</span></div>
+      <div class="node">A larger network <span class="arr">↻</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="pad" id="roadmap" style="padding-top:0">
+  <div class="container">
+    <div class="sec-intro reveal" style="margin-bottom:34px">
+      <span class="eyebrow">The roadmap</span>
+      <h2 class="h2">From distribution to execution infrastructure.</h2>
+    </div>
+    <div class="road stagger reveal">
+      <div class="phase"><div class="pnode"></div><div class="ptag">Today</div><h3>Distribution Intelligence</h3><p>Automate the highest-value distribution workflows.</p></div>
+      <div class="phase"><div class="pnode"></div><div class="ptag">Next</div><h3>Campaign Operating System</h3><p>Goals in; strategy, allocation, and projections out.</p></div>
+      <div class="phase"><div class="pnode"></div><div class="ptag">Then</div><h3>Network Intelligence</h3><p>Map introductions, investors, partners, and talent.</p></div>
+      <div class="phase"><div class="pnode"></div><div class="ptag">Vision</div><h3>Execution Infrastructure</h3><p>Define an objective, receive coordinated execution.</p></div>
+    </div>
+    <p class="shift-cap reveal" style="text-align:left;margin-top:28px">Each phase strengthens the data, the network, and the intelligence beneath it.</p>
+  </div>
+</section>
+
+<!-- ============ SOLUTIONS ============ -->
+<section class="pad" id="solutions" style="padding-top:0">
+  <div class="container">
+    <div class="sec-intro center reveal" style="margin-bottom:40px">
+      <span class="eyebrow">What it unlocks</span>
+      <h2 class="h2 center">Built for the outcomes that move organizations forward.</h2>
+    </div>
+    <div class="sol stagger reveal">
+      <div class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Fundraising</span></div>
+      <div class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg><span>Distribution</span></div>
+      <div class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 11a4 4 0 1 0-8 0M2 21a7 7 0 0 1 14 0M18 8a4 4 0 0 1 0 6M22 21a7 7 0 0 0-4-6.3"/></svg><span>Strategic Partnerships</span></div>
+      <div class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Talent &amp; Recruiting</span></div>
+      <div class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Market Expansion</span></div>
+      <div class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l18-5v12L3 13zM3 11v4M9 9.5V17"/></svg><span>Media &amp; Influence</span></div>
+      <div class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><span>Government Affairs</span></div>
+      <div class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg><span>Business Development</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="pad manifesto">
+  <div class="mglow"></div>
+  <div class="container">
+    <h2 class="reveal">
+      <span class="line">The internet connected information.</span>
+      <span class="line">Artificial intelligence connected knowledge.</span>
+      <span class="line accent">The next great platform will connect action.</span>
+    </h2>
+    <p class="reveal">That is the future we're building. That is Cocentric.</p>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="pad" id="access" style="padding-top:0">
+  <div class="container">
+    <div class="cta-card reveal">
+      <span class="eyebrow">Request access</span>
+      <h2>Build on the intelligence layer for the network economy.</h2>
+      <p>Cocentric is currently working with a select group of organizations and partners.</p>
+      <form class="form" onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('.btn').textContent='Request received ✓'">
+        <input type="email" placeholder="you@company.com" required aria-label="Email address" />
+        <button type="submit" class="btn btn-primary">Request Access</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div class="fcol fbrand">
+        <a href="#top" class="logo"><svg class="mark" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#232B3D" stroke-width="1.5"/><circle cx="16" cy="16" r="6.5" stroke="#4C6FFF" stroke-width="1.6"/><circle cx="16" cy="16" r="2.6" fill="#34E0E0"/></svg>Cocentric</a>
+        <p>The intelligence layer for the network economy.</p>
+        <p class="small">Built on ClipSquare.</p>
+      </div>
+      <div class="fcol"><h4>Platform</h4><a href="#platform">Overview</a><a href="#platform">How it works</a><a href="#roadmap">Roadmap</a></div>
+      <div class="fcol"><h4>Solutions</h4><a href="#solutions">Fundraising</a><a href="#solutions">Partnerships</a><a href="#solutions">Distribution</a></div>
+      <div class="fcol"><h4>Company</h4><a href="#approach">Approach</a><a href="#access">Request Access</a></div>
+    </div>
+    <div class="fbot">
+      <span>© Cocentric. All rights reserved.</span>
+      <span>cocentric.net</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- nav scroll state ---------- */
+const hdr = document.getElementById('hdr');
+const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 24);
+onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal, .stagger').forEach(el=>io.observe(el));
+
+/* ---------- count-up metrics ---------- */
+function fmt(n, target){
+  if(target >= 1000) return Math.round(n).toLocaleString('en-US');
+  if(Number.isInteger(target)) return Math.round(n).toString();
+  return n.toFixed(1);
+}
+const counters = document.querySelectorAll('.mnum[data-count]');
+const cio = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el = e.target, target = parseFloat(el.dataset.count), suf = el.dataset.suffix||'';
+    const dur = 1400, t0 = performance.now();
+    const tick = (t)=>{
+      const p = Math.min((t-t0)/dur, 1);
+      const eased = 1-Math.pow(1-p,3);
+      el.innerHTML = fmt(target*eased, target) + '<span class="suf">'+suf+'</span>';
+      if(p<1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    cio.unobserve(el);
+  });
+},{threshold:.6});
+counters.forEach(c=>cio.observe(c));
+
+/* ---------- hero network animation ---------- */
+(function(){
+  const canvas = document.getElementById('net');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,DPR=Math.min(devicePixelRatio||1,2),nodes=[];
+  const mouse={x:-9999,y:-9999,on:false};
+  const hero = canvas.parentElement;
+
+  function count(){ return Math.max(38, Math.min(110, Math.round(W*H/17000))); }
+  function rand(a,b){ return a+Math.random()*(b-a); }
+  function resize(){
+    W=hero.clientWidth; H=hero.clientHeight;
+    canvas.width=W*DPR; canvas.height=H*DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    build();
+  }
+  function build(){
+    nodes=[];
+    for(let i=0;i<count();i++) nodes.push({x:Math.random()*W,y:Math.random()*H,vx:rand(-.16,.16),vy:rand(-.16,.16),r:rand(1,2.3),hub:Math.random()<.12});
+  }
+  const LINK=155, L2=LINK*LINK;
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of nodes){
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<-20)p.x=W+20; else if(p.x>W+20)p.x=-20;
+      if(p.y<-20)p.y=H+20; else if(p.y>H+20)p.y=-20;
+      if(mouse.on){const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;if(d2<19600&&d2>1){const f=(19600-d2)/19600*.6,d=Math.sqrt(d2);p.x+=dx/d*f;p.y+=dy/d*f;}}
+    }
+    for(let i=0;i<nodes.length;i++){const a=nodes[i];
+      for(let j=i+1;j<nodes.length;j++){const b=nodes[j];const dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+        if(d2<L2){const t=1-d2/L2;ctx.strokeStyle=(a.hub||b.hub)?'rgba(52,224,224,'+(t*.45).toFixed(3)+')':'rgba(76,111,255,'+(t*.5).toFixed(3)+')';ctx.lineWidth=t*1.1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}}
+    for(const p of nodes){const c=p.hub?'52,224,224':'159,180,255';ctx.beginPath();ctx.shadowColor='rgba('+c+',.9)';ctx.shadowBlur=p.hub?14:7;ctx.fillStyle='rgba('+c+','+(p.hub?.95:.8)+')';ctx.arc(p.x,p.y,p.r,0,6.2832);ctx.fill();ctx.shadowBlur=0;}
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  addEventListener('resize',resize,{passive:true});
+  addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.on=e.clientY<r.bottom;},{passive:true});
+  resize(); frame();
+})();
+
+/* ---------- report height to Wix parent (auto-resize embed) ---------- */
+(function(){
+  function ph(){ try{ parent.postMessage({cocentricHeight: document.documentElement.scrollHeight}, '*'); }catch(e){} }
+  addEventListener('load', ph); addEventListener('resize', ph);
+  if(window.ResizeObserver){ new ResizeObserver(ph).observe(document.body); } else { setInterval(ph, 1200); }
+})();
+</script>
+</body>
+</html>
